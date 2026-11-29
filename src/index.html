@@ -1,29 +1,127 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./styles/style.css">
-    <title>devops final project</title>
+    <title>TOP 8 FOOTBALL PLAYERS</title>
+    <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-    <h1 class="players-title">Top 5 football players</h1>
-    <ul class="players-list">
-        <li class="player">
-            <p class="players-name">Messi</p>
-        </li>
-        <li class="player">
-            <p class="players-name">Ronaldo</p>
-        </li>
-        <li class="player">
-            <p class="players-name">Neymar</p>
-        </li>
-        <li class="player">
-            <p class="players-name">Di Maria</p>
-        </li>
-        <li class="player">
-            <p class="players-name">Mbappe</p>
-        </li>
-    </ul>
+
+    <header class="header">
+        <h1>⚽ TOP 8 FOOTBALL PLAYERS</h1>
+        <p>Найкращі футболісти світу</p>
+
+        <button class="theme-btn" id="themeToggle">
+            ☀️ Light Mode
+        </button>
+    </header>
+
+    <main class="container">
+
+        <div class="players-grid">
+
+            <div class="player-card">
+                <img src="./img/messi.png" alt="Lionel Messi">
+                <div class="player-info">
+                    <span class="number">01</span>
+                    <h2>Lionel Messi</h2>
+                    <p>Argentina</p>
+                    <span class="club">Inter Miami</span>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <img src="./img/ronaldo.png" alt="Cristiano Ronaldo">
+                <div class="player-info">
+                    <span class="number">02</span>
+                    <h2>Cristiano Ronaldo</h2>
+                    <p>Portugal</p>
+                    <span class="club">Al-Nassr</span>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <img src="./img/mbapee.png" alt="Kylian Mbappe">
+                <div class="player-info">
+                    <span class="number">03</span>
+                    <h2>Kylian Mbappé</h2>
+                    <p>France</p>
+                    <span class="club">Real Madrid</span>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <img src="./img/haaland.png" alt="Erling Haaland">
+                <div class="player-info">
+                    <span class="number">04</span>
+                    <h2>Erling Haaland</h2>
+                    <p>Norway</p>
+                    <span class="club">Manchester City</span>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <img src="./img/vini.png" alt="Vinicius Junior">
+                <div class="player-info">
+                    <span class="number">05</span>
+                    <h2>Vinícius Júnior</h2>
+                    <p>Brazil</p>
+                    <span class="club">Real Madrid</span>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <img src="./img/ballingham.png" alt="Jude Bellingham">
+                <div class="player-info">
+                    <span class="number">06</span>
+                    <h2>Jude Bellingham</h2>
+                    <p>England</p>
+                    <span class="club">Real Madrid</span>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <img src="./img/salah.png" alt="Mohamed Salah">
+                <div class="player-info">
+                    <span class="number">07</span>
+                    <h2>Mohamed Salah</h2>
+                    <p>🇪🇬 Egypt</p>
+                    <span class="club">Liverpool</span>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <img src="./img/yamal.png" alt="Lamine Yamal">
+                <div class="player-info">
+                    <span class="number">08</span>
+                    <h2>Lamine Yamal</h2>
+                    <p>Spain</p>
+                    <span class="club">Barcelona</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 TOP FOOTBALL PLAYERS | Made with ⚽</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("light-theme");
+
+            if (document.body.classList.contains("light-theme")) {
+                themeToggle.textContent = "🌙 Dark Mode";
+            } else {
+                themeToggle.textContent = "☀️ Light Mode";
+            }
+        });
+    </script>
+
 </body>
 </html>
