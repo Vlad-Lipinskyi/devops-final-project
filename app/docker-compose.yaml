@@ -1,0 +1,9 @@
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: app/Dockerfile
+    container_name: devops-final-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped

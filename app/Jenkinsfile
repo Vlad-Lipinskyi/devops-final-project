@@ -1,0 +1,47 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE = 'kind-registry:5000/devops-final-web'
+        NAMESPACE = 'devops-final'
+        RELEASE = 'devops-final'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -f app/Dockerfile -t ${IMAGE}:${BUILD_NUMBER} .'
+            }
+        }
+
+        stage('Push Docker Image') {
+            steps {
+                sh 'docker push ${IMAGE}:${BUILD_NUMBER}'
+            }
+        }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                sh '''
+                    helm upgrade --install ${RELEASE} charts/django-app \
+                      --namespace ${NAMESPACE} \
+                      --set image.repository=localhost:5001/devops-final-web \
+                      --set image.tag=${BUILD_NUMBER}
+                '''
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                sh 'kubectl rollout status deployment/${RELEASE}-web -n ${NAMESPACE} --timeout=120s'
+                sh 'kubectl get pods -n ${NAMESPACE}'
+            }
+        }
+    }
+}
